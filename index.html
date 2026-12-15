@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YDC Hall Access Request</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">YDC Facility Management</div>
+      <h1>YDC Hall Access Request</h1>
+      <p>Complete this form to request access to the YDC Hall. Your request will be sent to the hall administrators for review and response.</p>
+    </header>
+
+    <form id="hallRequestForm" class="card" novalidate>
+      <section class="form-section">
+        <h2>Requester Information</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g. Amina Yusuf" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="field">
+            <label for="organization">Organization / Department</label>
+            <input type="text" id="organization" name="organization" placeholder="e.g. Youth Outreach Team" />
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Schedule &amp; Capacity</h2>
+        <div class="grid-3">
+          <div class="field">
+            <label for="accessDate">Date Needed <span class="req">*</span></label>
+            <input type="date" id="accessDate" name="accessDate" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="field">
+            <label for="startTime">Start Time <span class="req">*</span></label>
+            <input type="time" id="startTime" name="startTime" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="field">
+            <label for="endTime">End Time <span class="req">*</span></label>
+            <input type="time" id="endTime" name="endTime" required />
+            <small class="error-msg"></small>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="attendees">Expected Attendees <span class="req">*</span></label>
+            <input type="number" id="attendees" name="attendees" min="1" max="500" placeholder="e.g. 40" required />
+            <small class="error-msg"></small>
+          </div>
+          <div class="field">
+            <label for="purpose">Purpose of Access <span class="req">*</span></label>
+            <select id="purpose" name="purpose" required>
+              <option value="">Select a purpose...</option>
+              <option value="Meeting">Meeting</option>
+              <option value="Workshop / Training">Workshop / Training</option>
+              <option value="Community Event">Community Event</option>
+              <option value="Seminar / Conference">Seminar / Conference</option>
+              <option value="Other">Other</option>
+            </select>
+            <small class="error-msg"></small>
+          </div>
+        </div>
+
+        <div id="durationBadge" class="duration-badge hidden"></div>
+      </section>
+
+      <section class="form-section">
+        <h2>Equipment &amp; Additional Notes</h2>
+        <div class="field">
+          <label>Equipment / Setup Needed</label>
+          <div class="checkbox-group">
+            <label class="checkbox-pill"><input type="checkbox" name="equipment" value="Projector & Screen" /> Projector &amp; Screen</label>
+            <label class="checkbox-pill"><input type="checkbox" name="equipment" value="Sound System & Mics" /> Sound System &amp; Mics</label>
+            <label class="checkbox-pill"><input type="checkbox" name="equipment" value="Tables & Chairs" /> Tables &amp; Chairs</label>
+            <label class="checkbox-pill"><input type="checkbox" name="equipment" value="Wi-Fi Access" /> Wi-Fi Access</label>
+            <label class="checkbox-pill"><input type="checkbox" name="equipment" value="Air Conditioning" /> Air Conditioning</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Additional Details / Special Requests</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Share any setup instructions, access requirements, or questions..."></textarea>
+        </div>
+      </section>
+
+      <div id="summaryBox" class="summary-box hidden">
+        <h3>Request Summary</h3>
+        <div id="summaryContent"></div>
+      </div>
+
+      <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+
+      <div class="actions">
+        <button type="button" id="previewBtn" class="btn btn-secondary">Preview Request</button>
+        <button type="submit" id="submitBtn" class="btn btn-primary">Submit Hall Request</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
